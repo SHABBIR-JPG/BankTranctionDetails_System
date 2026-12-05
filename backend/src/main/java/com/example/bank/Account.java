@@ -3,7 +3,6 @@ package com.example.bank;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
-/** One user with one account (kept simple for a starter project). */
 @Entity
 @Table(name = "accounts")
 public class Account {
