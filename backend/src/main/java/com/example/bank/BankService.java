@@ -53,7 +53,7 @@ public class BankService implements CommandLineRunner {
         if (username.equalsIgnoreCase("admin") || accounts.findByUsername(username).isPresent())
             throw error(HttpStatus.CONFLICT, "Username not available");
         Account a = newAccount(username, password);
-        a.balance = new BigDecimal("10000.00"); // demo money
+        a.balance = new BigDecimal("10000.00"); 
         accounts.save(a);
     }
 
@@ -70,7 +70,6 @@ public class BankService implements CommandLineRunner {
             .orElseThrow(() -> error(HttpStatus.UNAUTHORIZED, "Please log in again"));
     }
 
-    /** type is TRANSFER (to = account number) or BILL (to = biller name). */
     @Transactional
     public void pay(String fromNumber, String to, BigDecimal amount, String type) {
         if (amount == null || amount.signum() <= 0 || amount.stripTrailingZeros().scale() > 2)
