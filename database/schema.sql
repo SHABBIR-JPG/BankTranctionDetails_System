@@ -1,4 +1,3 @@
--- Run once:  psql -d bank -f schema.sql
 CREATE TABLE accounts (
     id             BIGSERIAL PRIMARY KEY,
     username       VARCHAR(255) NOT NULL UNIQUE,
