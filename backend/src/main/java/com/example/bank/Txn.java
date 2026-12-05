@@ -10,9 +10,9 @@ public class Txn {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
     public String fromAccount;
-    public String toAccount; // account number, or biller name for bills
+    public String toAccount; 
     @Column(nullable = false, precision = 19, scale = 2)
     public BigDecimal amount;
-    public String type; // TRANSFER or BILL
+    public String type; 
     public Instant createdAt = Instant.now();
 }
